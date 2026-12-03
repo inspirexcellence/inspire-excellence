@@ -1,11 +1,19 @@
+'use client';
+
 import Link from 'next/link';
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 import { Container } from '@/components/ui/Container';
 import { Icon, type IconName } from '@/components/ui/Icon';
 import { FOOTER_COLUMNS, SOCIAL, LEGAL_LINKS } from '@/lib/constants';
 
 export function Footer() {
+  const pathname = usePathname();
   const currentYear = new Date().getFullYear();
+
+  if (pathname === '/leadershipcompass' || pathname === '/leadership-compass') {
+    return null;
+  }
 
   const socialItems: { name: IconName; href: string; label: string }[] = [
     { name: 'linkedin', href: SOCIAL.linkedin || '#', label: 'LinkedIn' },

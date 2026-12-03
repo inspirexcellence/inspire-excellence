@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { Navigation } from './Navigation';
 import { MobileMenu } from './MobileMenu';
@@ -11,10 +12,14 @@ import { ArrowUpRight, BookOpen } from 'lucide-react';
 import { Icon } from '@/components/ui/Icon';
 
 export function Header() {
+  const pathname = usePathname();
   const [isVisible, setIsVisible] = useState(true);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const lastScrollY = useRef(0);
+
+  const isStandaloneCompass =
+    pathname === '/leadershipcompass' || pathname === '/leadership-compass';
 
   useEffect(() => {
     const handleScroll = () => {
@@ -41,6 +46,10 @@ export function Header() {
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  if (isStandaloneCompass) {
+    return null;
+  }
 
   return (
     <>

@@ -145,7 +145,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
       { label: 'Blog & Articles', href: '/blog' },
       { label: 'Podcast with Prerona Roy', href: '/podcast' },
       { label: 'Case Studies', href: '/case-studies' },
-      { label: 'Leadership Compass', href: '/leadership-compass' },
+      { label: 'Leadership Compass', href: '/leadershipcompass' },
       { label: 'Transformation Flowchart', href: '/transformation-flowchart' },
     ],
   },
