@@ -7,39 +7,32 @@ import { TransformationCard } from '../cards/TransformationCard';
 
 const areas = [
   {
-    title: 'LEADERSHIP',
+    title: 'INDIVIDUAL TRANSFORMATION',
+    slug: 'individual',
+    badgeType: 'individual' as const,
+    description: 'Unlock potential, confidence and clarity within to create a more intentional life.',
+    image: 'https://images.unsplash.com/photo-1533090161767-e6ffed986c88?w=600&h=450&fit=crop&q=80',
+  },
+  {
+    title: 'FOUNDERS & LEADERS',
     slug: 'leadership',
     badgeType: 'leadership' as const,
     description: 'Build leaders who inspire, influence and create lasting impact.',
     image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&h=450&fit=crop&q=80',
   },
   {
-    title: 'ORGANISATIONS',
+    title: 'PEOPLE & TEAMS',
+    slug: 'people',
+    badgeType: 'people' as const,
+    description: 'Strengthen alignment, trust, communication and high-performing collaboration.',
+    image: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=600&h=450&fit=crop&q=80',
+  },
+  {
+    title: 'ORGANISATIONAL TRANSFORMATION',
     slug: 'organisations',
     badgeType: 'organisations' as const,
     description: 'Transform systems, cultures and capabilities for the future.',
     image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&h=450&fit=crop&q=80',
-  },
-  {
-    title: 'PEOPLE',
-    slug: 'people',
-    badgeType: 'people' as const,
-    description: 'Unlock potential, confidence and clarity within.',
-    image: 'https://images.unsplash.com/photo-1533090161767-e6ffed986c88?w=600&h=450&fit=crop&q=80',
-  },
-  {
-    title: 'PERFORMANCE',
-    slug: 'performance',
-    badgeType: 'performance' as const,
-    description: 'Turn potential into measurable progress and excellence.',
-    image: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&h=450&fit=crop&q=80',
-  },
-  {
-    title: 'RELATIONSHIPS',
-    slug: 'relationships',
-    badgeType: 'relationships' as const,
-    description: 'Create deeper trust, stronger connections and collaboration.',
-    image: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=600&h=450&fit=crop&q=80',
   },
 ];
 
@@ -98,8 +91,8 @@ export function TransformationAreas() {
           </Link>
         </div>
 
-        {/* 5 Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 sm:gap-6">
+        {/* 4 Cards Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
           {areas.map((area) => (
             <div key={area.slug} className="area-card">
               <TransformationCard {...area} />

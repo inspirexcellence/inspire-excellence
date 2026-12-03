@@ -10,10 +10,16 @@ interface TransformationCardProps {
   description?: string;
   image: string;
   slug: string;
-  badgeType: 'leadership' | 'organisations' | 'people' | 'performance' | 'relationships';
+  badgeType: 'individual' | 'leadership' | 'organisations' | 'people' | 'performance' | 'relationships';
 }
 
 const badgeConfig = {
+  individual: {
+    icon: User,
+    color: '#8B72BE',
+    bg: 'bg-white',
+    borderColor: 'border-[#8B72BE]/30',
+  },
   leadership: {
     icon: Award,
     color: '#8B72BE',
