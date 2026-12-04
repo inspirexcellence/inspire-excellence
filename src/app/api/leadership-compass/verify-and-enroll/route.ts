@@ -31,7 +31,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const keySecret = process.env.RAZORPAY_KEY_SECRET;
+    const keySecret = process.env.RAZORPAY_KEY_SECRET?.trim();
     if (!keySecret) {
       console.error('[LEADERSHIP_COMPASS_VERIFY] Missing RAZORPAY_KEY_SECRET');
       return NextResponse.json(
@@ -69,8 +69,8 @@ export async function POST(request: Request) {
     }
 
     // Payment is verified on the server. From this point onward, never tell the user to pay again.
-    const evolvApiUrl = (process.env.EVOLVELAB_API_URL || '').replace(/\/+$/, '');
-    const webhookSecret = process.env.EVOLVELAB_WEBHOOK_SECRET;
+    const evolvApiUrl = (process.env.EVOLVELAB_API_URL || '').trim().replace(/\/+$/, '');
+    const webhookSecret = process.env.EVOLVELAB_WEBHOOK_SECRET?.trim();
     const configuredAmountPaise = Number(process.env.LEADERSHIP_COMPASS_AMOUNT || '29900');
     const amountMajor =
       amountSubunits > 0

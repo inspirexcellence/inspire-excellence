@@ -31,8 +31,8 @@ export async function POST(request: Request) {
       );
     }
 
-    const keyId = process.env.RAZORPAY_KEY_ID;
-    const keySecret = process.env.RAZORPAY_KEY_SECRET;
+    const keyId = process.env.RAZORPAY_KEY_ID?.trim();
+    const keySecret = process.env.RAZORPAY_KEY_SECRET?.trim();
 
     if (!keyId || !keySecret) {
       console.error('[LEADERSHIP_COMPASS_ORDER] Missing RAZORPAY_KEY_ID or RAZORPAY_KEY_SECRET');
@@ -77,11 +77,17 @@ export async function POST(request: Request) {
     const rzpData = await rzpRes.json();
 
     if (!rzpRes.ok || !rzpData?.id) {
-      console.error('[LEADERSHIP_COMPASS_ORDER] Razorpay order creation failed:', rzpData);
+      const rzpErrorDesc = rzpData?.error?.description || rzpData?.error?.code || '';
+      console.error('[LEADERSHIP_COMPASS_ORDER] Razorpay order creation failed:', {
+        status: rzpRes.status,
+        error: rzpData?.error || rzpData,
+      });
       return NextResponse.json(
         {
           success: false,
-          message: 'Unable to initiate payment checkout. Please try again.',
+          message: rzpErrorDesc
+            ? `Unable to initiate payment checkout: ${rzpErrorDesc}`
+            : 'Unable to initiate payment checkout. Please try again.',
         },
         { status: 502 }
       );
