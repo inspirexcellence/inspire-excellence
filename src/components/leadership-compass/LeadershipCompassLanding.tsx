@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { EnrollmentModal } from './EnrollmentModal';
 import {
   ArrowRight,
   Target,
@@ -89,6 +90,7 @@ const WHO_ITS_FOR = [
 
 export function LeadershipCompassLanding() {
   const pageRef = useRef<HTMLDivElement>(null);
+  const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
 
   useEffect(() => {
     let ctx: { revert: () => void } | undefined;
@@ -251,22 +253,40 @@ export function LeadershipCompassLanding() {
                 Shape what comes next.
               </p>
 
-              <p className="font-sans text-[15px] sm:text-[16.5px] text-[#3D3A33] leading-[1.6] max-w-[440px] mb-8">
+              <p className="font-sans text-[15px] sm:text-[16.5px] text-[#3D3A33] leading-[1.6] max-w-[440px] mb-5">
                 A guided digital experience that helps founders, entrepreneurs and
                 senior leaders gain clarity, realign, and lead with greater
                 intention.
               </p>
 
+              {/* Launch Offer Price Callout */}
+              <div className="mb-6">
+                <div className="inline-flex flex-wrap items-baseline gap-2.5 mb-1.5">
+                  <span className="font-sans text-sm sm:text-base text-[#787166] line-through">
+                    ₹499
+                  </span>
+                  <span className="font-serif text-2xl sm:text-[1.75rem] font-semibold text-[#33302A]">
+                    ₹299
+                  </span>
+                  <span className="font-sans text-[11px] font-semibold tracking-[0.16em] uppercase text-[#8B6B2E] border border-[#8B6B2E]/35 bg-[#F5EFE6]/80 px-2.5 py-0.5 rounded-[2px]">
+                    Launch Offer
+                  </span>
+                </div>
+                <p className="font-sans text-xs sm:text-[13px] text-[#4F4B43] leading-relaxed max-w-[440px]">
+                  Unlocks the <strong className="font-semibold text-[#33302A]">Foundations of Leadership</strong> modules. Optional{' '}
+                  <strong className="font-semibold text-[#33302A]">Four Quarters</strong> execution module add-on available later at ₹49/month.
+                </p>
+              </div>
+
               <div>
-                <a
-                  href="https://evolvelab.online"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-3 bg-[#846326] hover:bg-[#6E521E] text-[#FAF7F2] px-7 py-3.5 rounded-[3px] font-sans text-xs font-medium tracking-[0.16em] uppercase transition-all duration-300 shadow-[0_6px_20px_rgba(132,99,38,0.22)] hover:-translate-y-0.5 hover:shadow-[0_10px_26px_rgba(132,99,38,0.28)]"
+                <button
+                  type="button"
+                  onClick={() => setIsCheckoutOpen(true)}
+                  className="group inline-flex items-center gap-3 bg-[#846326] hover:bg-[#6E521E] text-[#FAF7F2] px-7 py-3.5 rounded-[3px] font-sans text-xs font-medium tracking-[0.16em] uppercase transition-all duration-300 shadow-[0_6px_20px_rgba(132,99,38,0.22)] hover:-translate-y-0.5 hover:shadow-[0_10px_26px_rgba(132,99,38,0.28)] cursor-pointer"
                 >
                   <span>Access The Leadership Compass</span>
                   <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-                </a>
+                </button>
               </div>
             </div>
           </div>
@@ -437,24 +457,41 @@ export function LeadershipCompassLanding() {
         />
 
         <div className="relative z-10 w-full max-w-3xl mx-auto px-6 sm:px-8 text-center">
-          <h2 className="lc-closing-reveal font-serif italic text-3xl sm:text-4xl lg:text-[2.6rem] !text-[#33302A] leading-[1.25] font-normal mb-8">
+          <h2 className="lc-closing-reveal font-serif italic text-3xl sm:text-4xl lg:text-[2.6rem] !text-[#33302A] leading-[1.25] font-normal mb-5">
             A more intentional, aligned and impactful
             <br className="hidden sm:inline" /> you as a leader.
           </h2>
 
+          <div className="lc-closing-reveal mb-6">
+            <div className="inline-flex items-baseline justify-center gap-2.5 mb-1">
+              <span className="font-sans text-sm text-[#787166] line-through">₹499</span>
+              <span className="font-serif text-2xl font-semibold text-[#33302A]">₹299</span>
+              <span className="font-sans text-[11px] font-semibold tracking-[0.16em] uppercase text-[#8B6B2E]">
+                — Launch Offer
+              </span>
+            </div>
+            <p className="font-sans text-xs sm:text-[13px] text-[#4F4B43] max-w-lg mx-auto">
+              Includes the <strong className="font-semibold text-[#33302A]">Foundations of Leadership</strong> modules · Optional <strong className="font-semibold text-[#33302A]">Four Quarters</strong> module add-on at ₹49/month later.
+            </p>
+          </div>
+
           <div className="lc-closing-reveal">
-            <a
-              href="https://evolvelab.online"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-3 bg-[#846326] hover:bg-[#6E521E] text-[#FAF7F2] px-8 py-3.5 rounded-[3px] font-sans text-xs font-medium tracking-[0.16em] uppercase transition-all duration-300 shadow-[0_8px_24px_rgba(132,99,38,0.22)] hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(132,99,38,0.28)]"
+            <button
+              type="button"
+              onClick={() => setIsCheckoutOpen(true)}
+              className="group inline-flex items-center gap-3 bg-[#846326] hover:bg-[#6E521E] text-[#FAF7F2] px-8 py-3.5 rounded-[3px] font-sans text-xs font-medium tracking-[0.16em] uppercase transition-all duration-300 shadow-[0_8px_24px_rgba(132,99,38,0.22)] hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(132,99,38,0.28)] cursor-pointer"
             >
               <span>Start Your Journey</span>
               <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </a>
+            </button>
           </div>
         </div>
       </section>
+
+      <EnrollmentModal
+        isOpen={isCheckoutOpen}
+        onClose={() => setIsCheckoutOpen(false)}
+      />
     </div>
   );
 }
