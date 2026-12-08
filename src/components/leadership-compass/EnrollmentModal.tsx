@@ -305,7 +305,7 @@ export function EnrollmentModal({ isOpen, onClose }: EnrollmentModalProps) {
               </span>
               <div className="inline-flex items-baseline gap-2">
                 <span className="font-sans text-xs text-[#787166] line-through">₹499</span>
-                <span className="font-serif text-xl font-semibold text-[#33302A]">₹299</span>
+                <span className="font-serif text-xl font-semibold text-[#33302A]">₹1</span>
                 <span className="font-sans text-[10px] font-semibold tracking-[0.14em] uppercase text-[#8B6B2E]">
                   Launch Offer
                 </span>
@@ -437,7 +437,7 @@ export function EnrollmentModal({ isOpen, onClose }: EnrollmentModalProps) {
                     </>
                   ) : (
                     <>
-                      <span>Pay ₹299 &amp; Proceed</span>
+                      <span>Pay ₹1 &amp; Proceed</span>
                       <ArrowRight className="w-4 h-4" />
                     </>
                   )}

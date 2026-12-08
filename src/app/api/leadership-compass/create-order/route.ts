@@ -45,12 +45,12 @@ export async function POST(request: Request) {
       );
     }
 
-    // Amount in smallest currency unit (paise for INR). Default: 29900 (₹299 Launch Offer)
-    const configuredAmount = Number(process.env.LEADERSHIP_COMPASS_AMOUNT || '29900');
+    // Amount in smallest currency unit (paise for INR). Temporarily 100 (₹1) for live testing.
+    const configuredAmount = Number(process.env.LEADERSHIP_COMPASS_AMOUNT || '100');
     const amountSubunits =
       Number.isFinite(configuredAmount) && configuredAmount > 0
         ? Math.round(configuredAmount)
-        : 29900;
+        : 100;
     const currency = (process.env.LEADERSHIP_COMPASS_CURRENCY || 'INR').toUpperCase();
 
     const authHeader = Buffer.from(`${keyId}:${keySecret}`).toString('base64');
