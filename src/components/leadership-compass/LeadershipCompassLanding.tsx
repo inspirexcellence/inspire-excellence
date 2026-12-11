@@ -255,14 +255,14 @@ export function LeadershipCompassLanding() {
                     ₹499
                   </span>
                   <span className="font-serif text-2xl sm:text-[1.75rem] font-semibold text-[#33302A]">
-                    ₹1
+                    ₹299
                   </span>
                   <span className="font-sans text-[11px] font-semibold tracking-[0.16em] uppercase text-[#8B6B2E] border border-[#8B6B2E]/35 bg-[#F5EFE6]/80 px-2.5 py-0.5 rounded-[2px]">
                     Launch Offer
                   </span>
                 </div>
                 <p className="font-sans text-xs sm:text-[13px] text-[#4F4B43] leading-relaxed max-w-[440px]">
-                  Unlocks the <strong className="font-semibold text-[#33302A]">Foundations of Leadership</strong> modules. Optional{' '}
+                  Unlocks <strong className="font-semibold text-[#33302A]">The Inner Compass</strong> modules. Optional{' '}
                   <strong className="font-semibold text-[#33302A]">Four Quarters</strong> execution module add-on available later at ₹49/month.
                 </p>
               </div>
@@ -454,13 +454,13 @@ export function LeadershipCompassLanding() {
           <div className="lc-closing-reveal mb-6">
             <div className="inline-flex items-baseline justify-center gap-2.5 mb-1">
               <span className="font-sans text-sm text-[#787166] line-through">₹499</span>
-              <span className="font-serif text-2xl font-semibold text-[#33302A]">₹1</span>
+              <span className="font-serif text-2xl font-semibold text-[#33302A]">₹299</span>
               <span className="font-sans text-[11px] font-semibold tracking-[0.16em] uppercase text-[#8B6B2E]">
                 — Launch Offer
               </span>
             </div>
             <p className="font-sans text-xs sm:text-[13px] text-[#4F4B43] max-w-lg mx-auto">
-              Includes the <strong className="font-semibold text-[#33302A]">Foundations of Leadership</strong> modules · Optional <strong className="font-semibold text-[#33302A]">Four Quarters</strong> module add-on at ₹49/month later.
+              Includes <strong className="font-semibold text-[#33302A]">The Inner Compass</strong> modules · Optional <strong className="font-semibold text-[#33302A]">Four Quarters</strong> module add-on at ₹49/month later.
             </p>
           </div>
 

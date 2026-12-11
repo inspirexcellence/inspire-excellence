@@ -172,7 +172,7 @@ export function EnrollmentModal({ isOpen, onClose }: EnrollmentModalProps) {
         amount: orderData.amount,
         currency: orderData.currency,
         name: 'Inspire Excellence',
-        description: 'The Leadership Compass (Launch Offer) — Foundations of Leadership',
+        description: 'The Leadership Compass (Launch Offer) — The Inner Compass',
         order_id: orderData.orderId,
         prefill: {
           name: cleanName,
@@ -301,18 +301,18 @@ export function EnrollmentModal({ isOpen, onClose }: EnrollmentModalProps) {
           <div className="bg-[#F5EFE6] border border-[#E2D8C8] rounded-[3px] px-4 py-3 mb-5">
             <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1">
               <span className="font-sans text-xs font-semibold tracking-[0.12em] uppercase text-[#33302A]">
-                Foundations of Leadership
+                The Inner Compass
               </span>
               <div className="inline-flex items-baseline gap-2">
                 <span className="font-sans text-xs text-[#787166] line-through">₹499</span>
-                <span className="font-serif text-xl font-semibold text-[#33302A]">₹1</span>
+                <span className="font-serif text-xl font-semibold text-[#33302A]">₹299</span>
                 <span className="font-sans text-[10px] font-semibold tracking-[0.14em] uppercase text-[#8B6B2E]">
                   Launch Offer
                 </span>
               </div>
             </div>
             <p className="font-sans text-[11.5px] text-[#4F4B43] leading-relaxed">
-              Unlocks all Foundations of Leadership modules. The{' '}
+              Unlocks all The Inner Compass modules. The{' '}
               <strong className="font-semibold text-[#33302A]">Four Quarters</strong>{' '}
               execution module is an optional <strong className="font-semibold text-[#33302A]">₹49/month</strong> add-on available later.
             </p>
@@ -437,7 +437,7 @@ export function EnrollmentModal({ isOpen, onClose }: EnrollmentModalProps) {
                     </>
                   ) : (
                     <>
-                      <span>Pay ₹1 &amp; Proceed</span>
+                      <span>Pay ₹299 &amp; Proceed</span>
                       <ArrowRight className="w-4 h-4" />
                     </>
                   )}
