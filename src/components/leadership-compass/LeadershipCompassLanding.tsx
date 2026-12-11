@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { EnrollmentModal } from './EnrollmentModal';
+import { LeadershipCompassFAQ } from './LeadershipCompassFAQ';
 import {
   ArrowRight,
   Target,
@@ -425,7 +426,12 @@ export function LeadershipCompassLanding() {
       </section>
 
       {/* =========================================================
-          5. CLOSING STATEMENT & HORIZON CTA
+          5. FREQUENTLY ASKED QUESTIONS
+      ========================================================= */}
+      <LeadershipCompassFAQ />
+
+      {/* =========================================================
+          6. CLOSING STATEMENT & HORIZON CTA
       ========================================================= */}
       <section className="lc-closing-section relative pt-16 pb-24 sm:pt-20 sm:pb-28 bg-[#FAF6F0] border-t border-[#E6DFD3] overflow-hidden">
         {/* Bottom horizon background image */}
