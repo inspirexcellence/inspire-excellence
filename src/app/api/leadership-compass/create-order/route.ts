@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { getLeadershipCompassPricing } from '@/lib/leadership-compass-pricing';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -45,13 +46,11 @@ export async function POST(request: Request) {
       );
     }
 
-    // Amount in smallest currency unit (paise for INR). Default: 29900 (₹299 Launch Offer)
-    const configuredAmount = Number(process.env.LEADERSHIP_COMPASS_AMOUNT || '29900');
-    const amountSubunits =
-      Number.isFinite(configuredAmount) && configuredAmount > 0
-        ? Math.round(configuredAmount)
-        : 29900;
-    const currency = (process.env.LEADERSHIP_COMPASS_CURRENCY || 'INR').toUpperCase();
+    // Determine currency & amount strictly on the server from x-vercel-ip-country.
+    // Never trust client-sent price or currency.
+    const pricing = getLeadershipCompassPricing(request);
+    const amountSubunits = pricing.amount;
+    const currency = pricing.currency;
 
     const authHeader = Buffer.from(`${keyId}:${keySecret}`).toString('base64');
 
@@ -67,6 +66,7 @@ export async function POST(request: Request) {
         receipt: `lc_${Date.now()}`,
         notes: {
           plan: 'The Leadership Compass (Launch Offer)',
+          country: pricing.country,
           name,
           email,
           phone,

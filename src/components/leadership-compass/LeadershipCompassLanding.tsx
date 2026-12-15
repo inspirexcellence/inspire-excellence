@@ -4,6 +4,11 @@ import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { EnrollmentModal } from './EnrollmentModal';
 import { LeadershipCompassFAQ } from './LeadershipCompassFAQ';
+import { HeroGlimpseReel } from './HeroGlimpseReel';
+import {
+  DEFAULT_INR_PRICING,
+  type LeadershipCompassPricing,
+} from '@/lib/leadership-compass-pricing';
 import {
   ArrowRight,
   Target,
@@ -17,6 +22,7 @@ import {
   Calendar,
   Rocket,
   Briefcase,
+  Sparkles,
 } from 'lucide-react';
 
 const WHY_IT_MATTERS = [
@@ -91,6 +97,24 @@ const WHO_ITS_FOR = [
 export function LeadershipCompassLanding() {
   const pageRef = useRef<HTMLDivElement>(null);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
+  const [pricing, setPricing] = useState<LeadershipCompassPricing>(DEFAULT_INR_PRICING);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/leadership-compass/pricing', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: LeadershipCompassPricing | null) => {
+        if (active && data?.display && data?.compareAt && data?.currency) {
+          setPricing(data);
+        }
+      })
+      .catch(() => {
+        // Keep default INR pricing if pricing lookup fails
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     let ctx: { revert: () => void } | undefined;
@@ -197,29 +221,28 @@ export function LeadershipCompassLanding() {
       {/* =========================================================
           1. HERO SECTION
       ========================================================= */}
-      <section className="relative pt-24 pb-14 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24 bg-[#FAF6F0] overflow-hidden">
-        {/* Hero background image */}
-        <Image
-          src="/webpage/heroBg.png"
-          alt="The Leadership Compass"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center pointer-events-none select-none"
-        />
-        {/* Subtle left-side readability gradient leaving the compass clear */}
+      <section className="relative pt-24 pb-14 sm:pt-28 sm:pb-18 lg:pt-30 lg:pb-20 bg-gradient-to-br from-[#FAF6F0] via-[#F7F2E9] to-[#EFE6D6] overflow-hidden">
+        {/* Subtle ambient warm gold & navy glow matching the Leadership Compass logo */}
         <div
-          className="pointer-events-none absolute inset-0"
+          className="pointer-events-none absolute -top-24 -right-24 w-[520px] h-[520px] rounded-full opacity-45 blur-3xl"
           style={{
             background:
-              'linear-gradient(90deg, rgba(250,246,240,0.45) 0%, rgba(250,246,240,0.15) 42%, transparent 62%)',
+              'radial-gradient(circle, rgba(181,143,61,0.22) 0%, rgba(26,26,64,0.06) 55%, transparent 78%)',
+          }}
+        />
+        <div
+          className="pointer-events-none absolute -bottom-24 -left-24 w-[420px] h-[340px] rounded-full opacity-35 blur-3xl"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(132,99,38,0.16) 0%, transparent 72%)',
           }}
         />
 
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 pt-6 sm:pt-8">
-          {/* Hero Main Content */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
-            <div className="lg:col-span-6 flex flex-col items-start">
+        <div className="relative z-10 w-full max-w-[86rem] mx-auto px-6 sm:px-10 lg:px-14 pt-2 sm:pt-4">
+          {/* Hero Main Grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+            {/* Left Copy, Logo & Highlighted Launch Offer Price */}
+            <div className="lg:col-span-5 flex flex-col items-start">
               <div className="inline-flex items-center gap-2.5 mb-5">
                 <span className="w-5 h-[1px] bg-[#8B6B2E]" />
                 <span className="font-sans text-[11px] sm:text-xs font-medium tracking-[0.22em] text-[#8B6B2E] uppercase">
@@ -227,57 +250,106 @@ export function LeadershipCompassLanding() {
                 </span>
               </div>
 
-              <span className="font-sans text-sm sm:text-[15px] font-medium tracking-[0.18em] text-[#3D3A33] uppercase mb-2">
-                The
-              </span>
+              <h1 className="sr-only">The Leadership Compass</h1>
+              <div className="relative w-full max-w-[380px] sm:max-w-[420px] aspect-[2311/987] mb-5">
+                <Image
+                  src="/webpage/leadership-compass-logo-with-text.png"
+                  alt="Leadership Compass — An Inspire Excellence Framework"
+                  fill
+                  priority
+                  unoptimized
+                  sizes="(max-width: 768px) 90vw, 420px"
+                  className="object-contain object-left"
+                />
+              </div>
 
-              <h1 className="font-serif text-[3.4rem] sm:text-[4.5rem] lg:text-[5.25rem] font-normal !text-[#33302A] leading-[0.98] tracking-[-0.02em] mb-5">
-                Leadership
-                <br />
-                Compass
-              </h1>
-
-              <p className="font-serif italic text-[1.4rem] sm:text-[1.7rem] lg:text-[1.85rem] text-[#8B6B2E] leading-[1.3] mb-5">
+              <p className="font-serif italic text-[1.35rem] sm:text-[1.6rem] lg:text-[1.7rem] text-[#8B6B2E] leading-[1.3] mb-3.5">
                 Lead yourself. Align your vision.
                 <br />
                 Shape what comes next.
               </p>
 
-              <p className="font-sans text-[15px] sm:text-[16.5px] text-[#3D3A33] leading-[1.6] max-w-[440px] mb-8">
+              <p className="font-sans text-[15px] sm:text-[15.5px] text-[#3D3A33] leading-[1.65] max-w-[430px] mb-6">
                 A guided digital experience that helps founders, entrepreneurs and
                 senior leaders gain clarity, realign, and lead with greater
                 intention.
               </p>
 
-              {/* Launch Offer Price Callout */}
-              <div className="mb-6">
-                <div className="inline-flex flex-wrap items-baseline gap-2.5 mb-1.5">
-                  <span className="font-sans text-sm sm:text-base text-[#787166] line-through">
-                    ₹499
-                  </span>
-                  <span className="font-serif text-2xl sm:text-[1.75rem] font-semibold text-[#33302A]">
-                    ₹299
-                  </span>
-                  <span className="font-sans text-[11px] font-semibold tracking-[0.16em] uppercase text-[#8B6B2E] border border-[#8B6B2E]/35 bg-[#F5EFE6]/80 px-2.5 py-0.5 rounded-[2px]">
-                    Launch Offer
-                  </span>
+              {/* Highlighted Launch Offer Price Card with Animated Border Beam */}
+              <div className="relative w-full max-w-[460px] p-[2px] rounded-[7px] overflow-hidden shadow-[0_14px_38px_rgba(132,99,38,0.2)] mb-6">
+                {/* Rotating Gold & Emerald Border Beam */}
+                <div
+                  className="pointer-events-none absolute -inset-[100%] animate-lc-beam-spin"
+                  style={{
+                    background:
+                      'conic-gradient(from 0deg, transparent 0deg, transparent 220deg, #D4B56A 285deg, #0D3B28 325deg, #F0D99B 355deg, transparent 360deg)',
+                  }}
+                />
+
+                {/* Card Interior */}
+                <div className="relative bg-gradient-to-br from-[#FFFDF9] via-white to-[#F7F1E5] rounded-[5px] px-5 py-4 overflow-hidden">
+                  {/* Subtle Periodic Diagonal Light Sweep */}
+                  <div
+                    className="pointer-events-none absolute inset-y-0 left-0 w-1/3 animate-lc-shimmer-sweep"
+                    style={{
+                      background:
+                        'linear-gradient(90deg, transparent, rgba(212,181,106,0.22), transparent)',
+                    }}
+                  />
+
+                  <div className="relative z-10">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                      <span className="inline-flex items-center gap-1.5 font-sans text-[10.5px] font-bold tracking-[0.18em] uppercase text-[#846326]">
+                        <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+                        Limited Launch Offer
+                      </span>
+                      <span className="font-sans text-[10.5px] font-bold tracking-[0.12em] uppercase bg-[#0D3B28] text-[#FAF6F0] px-2.5 py-0.5 rounded-full shadow-xs">
+                        {pricing.currency === 'USD' ? 'Save 53%' : 'Save 40%'}
+                      </span>
+                    </div>
+
+                    <div className="flex flex-wrap items-baseline gap-3 mb-2">
+                      <span className="font-serif text-[2.6rem] sm:text-[2.85rem] font-bold text-[#0D3B28] leading-none">
+                        {pricing.display}
+                      </span>
+                      <span className="font-sans text-xs sm:text-sm font-medium text-[#4F4B43]">
+                        / year
+                      </span>
+                      <span className="font-sans text-base text-[#8A8276] line-through">
+                        {pricing.compareAt}
+                      </span>
+                    </div>
+
+                    <p className="font-sans text-xs sm:text-[12.5px] text-[#4F4B43] leading-relaxed">
+                      Full 1-year access to{' '}
+                      <strong className="font-semibold text-[#1A1A40]">
+                        The Inner Compass
+                      </strong>{' '}
+                      modules. Optional{' '}
+                      <strong className="font-semibold text-[#1A1A40]">
+                        Four Quarters
+                      </strong>{' '}
+                      add-on available later at ₹49/month.
+                    </p>
+                  </div>
                 </div>
-                <p className="font-sans text-xs sm:text-[13px] text-[#4F4B43] leading-relaxed max-w-[440px]">
-                  Unlocks <strong className="font-semibold text-[#33302A]">The Inner Compass</strong> modules. Optional{' '}
-                  <strong className="font-semibold text-[#33302A]">Four Quarters</strong> execution module add-on available later at ₹49/month.
-                </p>
               </div>
 
               <div>
                 <button
                   type="button"
                   onClick={() => setIsCheckoutOpen(true)}
-                  className="group inline-flex items-center gap-3 bg-[#846326] hover:bg-[#6E521E] text-[#FAF7F2] px-7 py-3.5 rounded-[3px] font-sans text-xs font-medium tracking-[0.16em] uppercase transition-all duration-300 shadow-[0_6px_20px_rgba(132,99,38,0.22)] hover:-translate-y-0.5 hover:shadow-[0_10px_26px_rgba(132,99,38,0.28)] cursor-pointer"
+                  className="group inline-flex items-center gap-3 bg-[#846326] hover:bg-[#6E521E] text-[#FAF7F2] px-7 py-3.5 rounded-[3px] font-sans text-xs font-semibold tracking-[0.16em] uppercase transition-all duration-300 shadow-[0_8px_22px_rgba(132,99,38,0.28)] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(132,99,38,0.34)] cursor-pointer"
                 >
                   <span>Access The Leadership Compass</span>
                   <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </button>
               </div>
+            </div>
+
+            {/* Right Column: Large 3D Diagonal Auto-Scrolling Platform Reel */}
+            <div className="lg:col-span-7 flex items-center justify-center">
+              <HeroGlimpseReel />
             </div>
           </div>
         </div>
@@ -458,11 +530,12 @@ export function LeadershipCompassLanding() {
           </h2>
 
           <div className="lc-closing-reveal mb-6">
-            <div className="inline-flex items-baseline justify-center gap-2.5 mb-1">
-              <span className="font-sans text-sm text-[#787166] line-through">₹499</span>
-              <span className="font-serif text-2xl font-semibold text-[#33302A]">₹299</span>
-              <span className="font-sans text-[11px] font-semibold tracking-[0.16em] uppercase text-[#8B6B2E]">
-                — Launch Offer
+            <div className="inline-flex flex-wrap items-center justify-center gap-3 bg-white/85 border border-[#C5A572]/60 px-5 py-2.5 rounded-[4px] shadow-[0_6px_20px_rgba(132,99,38,0.1)] mb-2.5">
+              <span className="font-sans text-sm text-[#8A8276] line-through">{pricing.compareAt}</span>
+              <span className="font-serif text-3xl font-semibold text-[#1A1A40] leading-none">{pricing.display}</span>
+              <span className="font-sans text-xs text-[#4F4B43]">/ year</span>
+              <span className="font-sans text-[10px] font-bold tracking-[0.14em] uppercase bg-[#1A1A40] text-[#FAF6F0] px-2.5 py-0.5 rounded-full">
+                {pricing.currency === 'USD' ? 'Launch Offer · 53% Off' : 'Launch Offer · 40% Off'}
               </span>
             </div>
             <p className="font-sans text-xs sm:text-[13px] text-[#4F4B43] max-w-lg mx-auto">
@@ -486,6 +559,7 @@ export function LeadershipCompassLanding() {
       <EnrollmentModal
         isOpen={isCheckoutOpen}
         onClose={() => setIsCheckoutOpen(false)}
+        pricing={pricing}
       />
     </div>
   );

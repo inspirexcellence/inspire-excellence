@@ -250,6 +250,72 @@
   animation-play-state: paused;
 }
 
+/* Leadership Compass Hero Vertical Reel */
+@keyframes lc-reel-up {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+@keyframes lc-reel-down {
+  from {
+    transform: translate3d(0, -50%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-lc-reel-up {
+  animation: lc-reel-up 28s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.animate-lc-reel-down {
+  animation: lc-reel-down 32s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.lc-reel-container:hover .animate-lc-reel-up,
+.lc-reel-container:hover .animate-lc-reel-down {
+  animation-play-state: paused;
+}
+
+/* Luxury Rotating Border Beam for Launch Offer Price Card */
+@keyframes lc-beam-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes lc-shimmer-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  35%,
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+  }
+}
+
+.animate-lc-beam-spin {
+  animation: lc-beam-spin 4.5s linear infinite;
+  will-change: transform;
+}
+
+.animate-lc-shimmer-sweep {
+  animation: lc-shimmer-sweep 5s ease-in-out infinite;
+  will-change: transform;
+}
+
 /* ============================================
    WordPress Blog Content Typography
    ============================================ */

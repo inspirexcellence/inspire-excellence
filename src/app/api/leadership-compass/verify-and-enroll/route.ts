@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import crypto from 'node:crypto';
+import { getLeadershipCompassPricing } from '@/lib/leadership-compass-pricing';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -71,13 +72,40 @@ export async function POST(request: Request) {
     // Payment is verified on the server. From this point onward, never tell the user to pay again.
     const evolvApiUrl = (process.env.EVOLVELAB_API_URL || '').trim().replace(/\/+$/, '');
     const webhookSecret = process.env.EVOLVELAB_WEBHOOK_SECRET?.trim();
-    const configuredAmountPaise = Number(process.env.LEADERSHIP_COMPASS_AMOUNT || '29900');
-    const amountMajor =
-      amountSubunits > 0
-        ? Math.round(amountSubunits / 100)
-        : Number.isFinite(configuredAmountPaise) && configuredAmountPaise > 0
-          ? Math.round(configuredAmountPaise / 100)
-          : 299;
+    const keyId = process.env.RAZORPAY_KEY_ID?.trim();
+    const serverPricing = getLeadershipCompassPricing(request);
+
+    // Resolve the actual paid amount & currency from Razorpay when possible
+    let paidSubunits = amountSubunits > 0 ? amountSubunits : serverPricing.amount;
+    let paidCurrency: string = serverPricing.currency;
+
+    if (keyId) {
+      try {
+        const authHeader = Buffer.from(`${keyId}:${keySecret}`).toString('base64');
+        const paymentRes = await fetch(
+          `https://api.razorpay.com/v1/payments/${encodeURIComponent(razorpay_payment_id)}`,
+          {
+            method: 'GET',
+            headers: {
+              Authorization: `Basic ${authHeader}`,
+            },
+          }
+        );
+        if (paymentRes.ok) {
+          const paymentData = await paymentRes.json();
+          if (typeof paymentData?.amount === 'number' && paymentData.amount > 0) {
+            paidSubunits = paymentData.amount;
+          }
+          if (typeof paymentData?.currency === 'string' && paymentData.currency.trim()) {
+            paidCurrency = paymentData.currency.trim().toUpperCase();
+          }
+        }
+      } catch (err) {
+        console.warn('[LEADERSHIP_COMPASS_VERIFY] Could not fetch Razorpay payment details, using server pricing', err);
+      }
+    }
+
+    const amountMajor = Math.round(paidSubunits / 100);
 
     if (!evolvApiUrl || !webhookSecret) {
       console.error('[LEADERSHIP_COMPASS_ENROLL_PENDING] Missing EVOLVELAB_API_URL or EVOLVELAB_WEBHOOK_SECRET', {
@@ -88,6 +116,7 @@ export async function POST(request: Request) {
         email,
         phone,
         amount: amountMajor,
+        currency: paidCurrency,
       });
 
       return NextResponse.json(
@@ -117,6 +146,7 @@ export async function POST(request: Request) {
           payment_id: razorpay_payment_id,
           plan: 'The Leadership Compass (Launch Offer)',
           amount: amountMajor,
+          currency: paidCurrency,
         }),
       });
 

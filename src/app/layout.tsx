@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
+import { AnalyticsProvider } from '@/lib/analytics';
 import { SITE_NAME, SITE_TAGLINE, SITE_DESCRIPTION, SITE_URL } from '@/lib/constants';
 import './globals.css';
 
@@ -104,6 +105,7 @@ export default function RootLayout({
         />
       </head>
       <body className="font-sans bg-ivory text-charcoal antialiased flex flex-col min-h-screen selection:bg-lavender/20 selection:text-navy">
+        <AnalyticsProvider />
         <Header />
         <main className="flex-grow">{children}</main>
         <Footer />
