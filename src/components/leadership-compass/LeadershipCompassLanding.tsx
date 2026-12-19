@@ -549,7 +549,7 @@ export function LeadershipCompassLanding() {
               onClick={() => setIsCheckoutOpen(true)}
               className="group inline-flex items-center gap-3 bg-[#846326] hover:bg-[#6E521E] text-[#FAF7F2] px-8 py-3.5 rounded-[3px] font-sans text-xs font-medium tracking-[0.16em] uppercase transition-all duration-300 shadow-[0_8px_24px_rgba(132,99,38,0.22)] hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(132,99,38,0.28)] cursor-pointer"
             >
-              <span>Start Your Journey</span>
+              <span>Access The Leadership Compass</span>
               <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
             </button>
           </div>

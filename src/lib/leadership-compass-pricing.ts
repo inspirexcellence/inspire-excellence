@@ -10,8 +10,8 @@ export interface LeadershipCompassPricing {
 export const DEFAULT_INR_PRICING: LeadershipCompassPricing = {
   country: 'IN',
   currency: 'INR',
-  amount: 29900,
-  display: '₹299',
+  amount: 100,
+  display: '₹1',
   compareAt: '₹499',
 };
 
@@ -34,7 +34,7 @@ export function getLeadershipCompassPricing(request: Request): LeadershipCompass
   const country = rawCountry || 'IN';
 
   if (country === 'IN') {
-    const amount = parsePositiveInt(process.env.LEADERSHIP_COMPASS_AMOUNT, 29900);
+    const amount = parsePositiveInt(process.env.LEADERSHIP_COMPASS_AMOUNT, 100);
     return {
       country: 'IN',
       currency: 'INR',
