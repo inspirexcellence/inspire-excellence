@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getLeadershipCompassPricing } from '@/lib/leadership-compass-pricing';
+import { sendMetaCapiEvent } from '@/lib/meta-capi';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -92,6 +93,18 @@ export async function POST(request: Request) {
         { status: 502 }
       );
     }
+
+    // Fire server-side Meta CAPI InitiateCheckout (non-blocking)
+    void sendMetaCapiEvent({
+      request,
+      eventName: 'InitiateCheckout',
+      eventId: rzpData.id,
+      email,
+      phone,
+      name,
+      value: Math.round(rzpData.amount / 100),
+      currency: rzpData.currency,
+    });
 
     return NextResponse.json(
       {

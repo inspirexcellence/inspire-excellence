@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import crypto from 'node:crypto';
 import { getLeadershipCompassPricing } from '@/lib/leadership-compass-pricing';
+import { sendMetaCapiEvent } from '@/lib/meta-capi';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -106,6 +107,18 @@ export async function POST(request: Request) {
     }
 
     const amountMajor = Math.round(paidSubunits / 100);
+
+    // Fire server-side Meta CAPI Purchase event (non-blocking, deduplicated via payment_id)
+    void sendMetaCapiEvent({
+      request,
+      eventName: 'Purchase',
+      eventId: razorpay_payment_id,
+      email,
+      phone,
+      name,
+      value: amountMajor,
+      currency: paidCurrency,
+    });
 
     if (!evolvApiUrl || !webhookSecret) {
       console.error('[LEADERSHIP_COMPASS_ENROLL_PENDING] Missing EVOLVELAB_API_URL or EVOLVELAB_WEBHOOK_SECRET', {

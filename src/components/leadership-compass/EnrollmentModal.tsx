@@ -60,6 +60,12 @@ declare global {
       open: () => void;
       on: (event: string, callback: (resp: { error?: { description?: string } }) => void) => void;
     };
+    fbq?: (
+      command: string,
+      eventName: string,
+      params?: Record<string, unknown>,
+      options?: { eventID?: string }
+    ) => void;
   }
 }
 
@@ -176,6 +182,20 @@ export function EnrollmentModal({
 
       setStatus('checkout_open');
 
+      if (typeof window.fbq === 'function') {
+        window.fbq(
+          'track',
+          'InitiateCheckout',
+          {
+            value: Math.round(orderData.amount / 100),
+            currency: orderData.currency,
+            content_name: 'The Leadership Compass (Launch Offer)',
+            content_type: 'product',
+          },
+          { eventID: orderData.orderId }
+        );
+      }
+
       const rzp = new window.Razorpay({
         key: orderData.keyId,
         amount: orderData.amount,
@@ -224,6 +244,19 @@ export function EnrollmentModal({
             const verifyData = await verifyRes.json();
 
             if (verifyRes.ok && verifyData?.success && verifyData?.activationUrl) {
+              if (typeof window.fbq === 'function') {
+                window.fbq(
+                  'track',
+                  'Purchase',
+                  {
+                    value: Math.round(orderData.amount / 100),
+                    currency: orderData.currency,
+                    content_name: 'The Leadership Compass (Launch Offer)',
+                    content_type: 'product',
+                  },
+                  { eventID: paymentResponse.razorpay_payment_id }
+                );
+              }
               setStatus('redirecting');
               window.location.href = verifyData.activationUrl;
               return;
