@@ -1,7 +1,9 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { X, ArrowRight, Loader2, CheckCircle2, AlertCircle, Lock } from 'lucide-react';
+import { LC_ENROLLMENT_STORAGE_KEY } from './ThankYouClient';
 import {
   DEFAULT_INR_PRICING,
   type LeadershipCompassPricing,
@@ -95,6 +97,7 @@ export function EnrollmentModal({
   onClose,
   pricing = DEFAULT_INR_PRICING,
 }: EnrollmentModalProps) {
+  const router = useRouter();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -244,21 +247,23 @@ export function EnrollmentModal({
             const verifyData = await verifyRes.json();
 
             if (verifyRes.ok && verifyData?.success && verifyData?.activationUrl) {
-              if (typeof window.fbq === 'function') {
-                window.fbq(
-                  'track',
-                  'Purchase',
-                  {
-                    value: Math.round(orderData.amount / 100),
-                    currency: orderData.currency,
-                    content_name: 'The Leadership Compass (Launch Offer)',
-                    content_type: 'product',
-                  },
-                  { eventID: paymentResponse.razorpay_payment_id }
-                );
-              }
               setStatus('redirecting');
-              window.location.href = verifyData.activationUrl;
+              try {
+                sessionStorage.setItem(
+                  LC_ENROLLMENT_STORAGE_KEY,
+                  JSON.stringify({
+                    activationUrl: verifyData.activationUrl,
+                    paymentId: paymentResponse.razorpay_payment_id,
+                    amount: Math.round(orderData.amount / 100),
+                    currency: orderData.currency,
+                    email: cleanEmail,
+                    name: cleanName,
+                  })
+                );
+                router.push('/leadershipcompass/thank-you');
+              } catch {
+                window.location.href = verifyData.activationUrl;
+              }
               return;
             }
 
