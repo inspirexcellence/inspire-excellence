@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { CheckCircle2, ArrowRight, ShieldCheck } from 'lucide-react';
+import { CheckCircle2, ArrowRight, Loader2, ShieldCheck } from 'lucide-react';
 import { trackEvent } from '@/lib/analytics';
 
 export const LC_ENROLLMENT_STORAGE_KEY = 'lc_enrollment_success';
@@ -28,6 +28,8 @@ declare global {
 
 export function ThankYouClient() {
   const [enrollment, setEnrollment] = useState<StoredEnrollmentSuccess | null>(null);
+  const [isLoaded, setIsLoaded] = useState(false);
+  const [countdown, setCountdown] = useState(8);
   const trackedRef = useRef(false);
 
   useEffect(() => {
@@ -42,6 +44,8 @@ export function ThankYouClient() {
       }
     } catch {
       // Ignore storage errors
+    } finally {
+      setIsLoaded(true);
     }
   }, []);
 
@@ -97,6 +101,22 @@ export function ThankYouClient() {
 
   const targetUrl = enrollment?.activationUrl || 'https://evolvelab.online';
 
+  // 8-second countdown before redirecting into EvolveLab
+  useEffect(() => {
+    if (!isLoaded) return;
+
+    if (countdown <= 0) {
+      window.location.href = targetUrl;
+      return;
+    }
+
+    const timer = setTimeout(() => {
+      setCountdown((prev) => prev - 1);
+    }, 1000);
+
+    return () => clearTimeout(timer);
+  }, [isLoaded, countdown, targetUrl]);
+
   return (
     <main className="min-h-screen bg-gradient-to-br from-[#F4F7F4] via-[#EBF2EC] to-[#E1ECE3] flex items-center justify-center px-4 pt-28 pb-16">
       <div className="w-full max-w-lg bg-white border border-[#C6D8CB] rounded-[10px] shadow-[0_24px_60px_rgba(13,59,40,0.14)] overflow-hidden">
@@ -137,6 +157,14 @@ export function ThankYouClient() {
               </div>
             </div>
           )}
+
+          <div className="flex items-center justify-center gap-2 font-sans text-xs font-medium text-[#0D3B28] mb-5">
+            <Loader2 className="w-3.5 h-3.5 animate-spin text-[#0D3B28]" />
+            <span>
+              Redirecting you to EvolveLab in{' '}
+              <strong>{Math.max(countdown, 0)}s</strong>...
+            </span>
+          </div>
 
           <a
             href={targetUrl}
